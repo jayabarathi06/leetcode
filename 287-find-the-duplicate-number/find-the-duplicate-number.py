@@ -1,8 +1,9 @@
 class Solution:
     def findDuplicate(self, nums: List[int]) -> int:
-        for n in nums:
-            index=abs(n)-1
-            if nums[index]<0:
-                return abs(n)
-            else:
-                nums[index]=-nums[index]
+        res=set()
+       #Timelimit exceed res=[]
+        for num in nums:
+            if num in res:
+                return num
+            #res.append(num)
+            res.add(num)
