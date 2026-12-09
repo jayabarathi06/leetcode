@@ -1,5 +1,8 @@
 class Solution:
     def majorityElement(self, nums: List[int]) -> int:
-        nums.sort()
-        n=len(nums)
-        return nums[n//2]
+        d={}
+        for n in nums:
+            d[n]=d.get(n,0)+1
+        for i in d:
+            if(d[i]>len(nums)//2):
+                return i
