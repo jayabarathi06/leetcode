@@ -1,8 +1,9 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        if len(s)!=len(t):
-            return False
-        if sorted(s)==sorted(t):
-             return True
-        else:
-             return  False 
+        d1={}
+        d2={}
+        for ch in s:
+            d1[ch]=d1.get(ch,0)+1
+        for i in t:
+            d2[i]=d2.get(i,0)+1
+        return d1==d2
