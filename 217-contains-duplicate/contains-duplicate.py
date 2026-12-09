@@ -3,8 +3,8 @@ class Solution:
         d={}
         for ch in nums:
             d[ch]=d.get(ch,0)+1
-        for i in d:
-            if d[i]>1:
+        for i in range(len(nums)):
+            if d[nums[i]]>1:
                 return True
         return False
         
